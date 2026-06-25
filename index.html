@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<meta name="description" content="국제대회 압박상황 심리 시뮬레이션 — 국가대표 선수 제공형 모바일 콘텐츠">
+<title>AG Pressure Simulator</title>
+
+<!-- Fonts: Rajdhani (display, sporty), JetBrains Mono (data), Pretendard (KR body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- ============ 1. INTRO ============ -->
+  <section class="screen active" id="s-intro">
+    <div class="intro-top">
+      <div class="brand-mark">
+        <div class="chip">AG</div>
+        <div class="label">PRESSURE PROTOCOL<b>SPORT SCIENCE</b></div>
+      </div>
+      <div class="dots" id="intro-dots"></div>
+    </div>
+
+    <div class="intro-hero">
+      <span class="eyebrow">국제대회 심리 시뮬레이션</span>
+      <h1>압박은 온다.<span class="accent">중요한 건 그다음.</span></h1>
+      <p>국제대회의 결정적 순간을 짧게 경험하고, 흔들린 뒤 자기 수행으로 돌아오는 법을 직접 겪어본다.</p>
+      <div class="intro-meta">
+        <span class="tag">종목 <b>펜싱 사브르</b></span>
+        <span class="tag">소요 <b>약 3분</b></span>
+        <span class="tag">상황 <b>4</b></span>
+      </div>
+    </div>
+
+    <div class="intro-foot">
+      <button class="btn" id="btn-begin">시작하기</button>
+      <p class="note">소리를 켜면 경기장 압박감이 함께 전달됩니다 · 헤드폰 권장</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. SCENARIO ============ -->
+  <section class="screen" id="s-scenario">
+    <div class="stage">
+      <div class="stage-media placeholder" id="scn-media"></div>
+      <span class="ph-tag">SCENARIO MEDIA</span>
+      <div class="live-pill"><span class="dot"></span>LIVE</div>
+
+      <div class="scoreboard">
+        <div class="sb-side you">
+          <div class="sb-name" id="sb-you-name">한국</div>
+          <div class="sb-flag" id="sb-you-flag">KOR</div>
+          <div class="sb-score" id="sb-you-score">0</div>
+        </div>
+        <div class="sb-mid">
+          <div class="sb-vs">VS</div>
+          <div class="sb-period" id="sb-period">—</div>
+        </div>
+        <div class="sb-side right">
+          <div class="sb-name" id="sb-opp-name">상대</div>
+          <div class="sb-flag" id="sb-opp-flag">OPP</div>
+          <div class="sb-score" id="sb-opp-score">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-body">
+      <div class="dots" id="scn-dots" style="margin-bottom:18px;"></div>
+
+      <div class="cue-line">
+        <span class="bar"></span>
+        <span class="txt" id="scn-cue">상황</span>
+      </div>
+      <div class="pressure-text" id="scn-pressure"></div>
+      <p class="pressure-sub" id="scn-sub"></p>
+
+      <div class="countdown-wrap">
+        <div class="cd-ring">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <circle class="track" cx="28" cy="28" r="24" fill="none" stroke-width="3"></circle>
+            <circle class="prog" id="cd-prog" cx="28" cy="28" r="24" fill="none" stroke-width="3"></circle>
+          </svg>
+          <div class="cd-num" id="cd-num">5</div>
+        </div>
+        <div class="cd-label" id="cd-label"></div>
+      </div>
+
+      <div class="scenario-cta">
+        <button class="btn" id="scn-respond">지금 반응한다</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CHOICES ============ -->
+  <section class="screen" id="s-choices">
+    <div class="choices-head">
+      <span class="eyebrow" id="choices-cue">상황</span>
+      <h2 id="choices-prompt">지금, 너는?</h2>
+      <p>정답은 없다. 각 선택이 어디로 이어지는지 본다.</p>
+    </div>
+    <div class="choices-list" id="choices-list"></div>
+  </section>
+
+  <!-- ============ 4. FEEDBACK ============ -->
+  <section class="screen" id="s-feedback">
+    <div class="fb-head" id="fb-head" data-tier="steady">
+      <div class="fb-badge" id="fb-badge" data-tier="steady"></div>
+      <h2 id="fb-title"></h2>
+    </div>
+    <div class="fb-body">
+      <div class="fb-block">
+        <div class="lbl">무슨 일이 일어났나<span class="ln"></span></div>
+        <p id="fb-what"></p>
+      </div>
+      <div class="fb-block">
+        <div class="lbl" id="fb-cons-lbl">예상되는 결과<span class="ln"></span></div>
+        <div class="consequence" id="fb-consequence" data-tier="steady">
+          <div class="ic" id="fb-cons-ico">→</div>
+          <div class="ctx" id="fb-cons-text"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fb-cta">
+      <button class="btn" id="fb-to-recovery">복귀 루틴으로 리셋</button>
+    </div>
+  </section>
+
+  <!-- ============ 5. RECOVERY ============ -->
+  <section class="screen" id="s-recovery">
+    <div class="rec-head">
+      <span class="eyebrow">복귀 루틴</span>
+      <h2>호흡 · 시선 · 첫 동작</h2>
+      <p>흔들렸어도 돌아오는 길은 같다. 따라가 본다.</p>
+    </div>
+
+    <div class="rec-stage">
+      <div class="orb-wrap">
+        <div class="orb-ring"></div>
+        <div class="orb" id="rec-orb">
+          <div class="orb-phase" id="orb-phase">
+            <span id="orb-phase-num"></span>
+            <div id="orb-phase-txt" style="font-size:16px;">준비</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rec-steps">
+      <div class="rec-step" data-step="0">
+        <div class="num">01</div><span class="ico">🫁</span>
+        <div class="nm">호흡</div><div class="sub">날숨을 길게</div>
+      </div>
+      <div class="rec-step" data-step="1">
+        <div class="num">02</div><span class="ico">👁</span>
+        <div class="nm">시선</div><div class="sub">한 점 고정</div>
+      </div>
+      <div class="rec-step" data-step="2">
+        <div class="num">03</div><span class="ico">⚔</span>
+        <div class="nm">첫 동작</div><div class="sub">하나만</div>
+      </div>
+    </div>
+
+    <div class="rec-cue" id="rec-cue"></div>
+
+    <div class="rec-foot hidden" id="rec-foot">
+      <button class="btn" id="rec-continue">다음 상황으로</button>
+    </div>
+    <div style="text-align:center; padding-bottom:18px;">
+      <button id="rec-skip" style="background:none;border:none;color:var(--ink-dim);font-size:13px;cursor:pointer;font-family:var(--font-body);">건너뛰기</button>
+    </div>
+  </section>
+
+  <!-- ============ 6. SUMMARY ============ -->
+  <section class="screen" id="s-summary">
+    <div class="sum-body">
+      <span class="eyebrow gold">시뮬레이션 완료</span>
+      <h2>네 가지 압박, 하나의 복귀</h2>
+      <p>상황은 매번 달랐지만 돌아오는 길은 같았다 — 과거나 결과가 아니라, 통제할 수 있는 지금 이 한 동작으로.</p>
+
+      <div class="takeaway">
+        <div class="k">기억할 것 01</div>
+        <div class="v">무너진 뒤가 진짜 승부다. 흔들림은 막을 수 없어도, 돌아오는 속도는 훈련된다.</div>
+      </div>
+      <div class="takeaway">
+        <div class="k">기억할 것 02</div>
+        <div class="v">시선을 좁혀라. 점수판·판정·결과가 아니라 다음 한 동작으로.</div>
+      </div>
+      <div class="takeaway">
+        <div class="k">기억할 것 03</div>
+        <div class="v">떨림은 신호다. '위협'이 아니라 '준비됐다'로 부르는 순간 연료가 된다.</div>
+      </div>
+
+      <div class="sum-foot">
+        <button class="btn ghost" id="sum-restart">다시 경험하기</button>
+      </div>
+    </div>
+
+    <!-- counselor design note -->
+    <details class="counselor">
+      <summary>지원 인력용 설계 메모<span class="chev">⌄</span></summary>
+      <div class="c-body">
+        <p><b>구조:</b> 각 시나리오는 압박 제시 → 반응 선택 → 결과 피드백 → 복귀 루틴의 닫힌 루프다. 선택지는 안정적(steady)·주의(warn)·무너짐(alert) 세 경로로 설계됐고, 정답을 주입하지 않고 각 선택의 주의·각성 결과를 보여주는 방식이다.</p>
+        <p><b>이론 근거:</b> 복귀 루틴(호흡-시선-첫 동작)은 각성 조절과 주의 재배치를 압축한 것이다. 피드백 문구는 반추, 통제 분리, 각성 재명명(arousal reappraisal), 선행적 monitoring 등 정서·주의 조절 개념에 대응한다.</p>
+        <p><b>활용:</b> 단독 체험으로 끝내기보다, 체험 직후 선수와 "네 종목·네 상황에서는 무엇이 방아쇠인가"를 함께 구체화하는 대화의 출발점으로 쓰는 것을 권장한다. 반복 노출·리허설을 거칠 때 복귀 루틴의 자동성이 강화된다.</p>
+        <p class="ref">현장 보조 도구 · 임상적 진단·치료 목적이 아님</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- floating audio toggle -->
+  <button class="audio-toggle" id="audio-toggle" aria-label="소리 켜기/끄기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+  </button>
+
+</main>
+
+<script src="js/scenarios.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
